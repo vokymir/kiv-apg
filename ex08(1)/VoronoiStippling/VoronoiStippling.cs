@@ -104,7 +104,7 @@ namespace VoronoiStippling
 
             Random r = new Random();
 
-            throw new NotImplementedException();
+            // throw new NotImplementedException();
 
             // the distribution of the points should copy the values in the background image
             // therefore we would like to add a new random point only if the brightness of the image is is lower than a certain threshold
@@ -114,6 +114,18 @@ namespace VoronoiStippling
             //      - if brightness in <0, 1> interval
 
             // example of voronoi site creation with the coordinates 10,10
+            while (sites.Count < n)
+            {
+                var x = r.Next(background.Width);
+                var y = r.Next(background.Height);
+                if (sites.Contains(new VoronoiSite(x, y))) { continue; }
+                var brightness = ((Bitmap)background).GetPixel(x, y).GetBrightness();
+                var JUST_DO_IT = r.NextSingle() < MathF.Pow((1 - brightness), 1.5f);
+                if (JUST_DO_IT)
+                {
+                    sites.Add(new VoronoiSite(x, y));
+                }
+            }
 
             return sites;
         }

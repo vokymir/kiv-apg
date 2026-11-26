@@ -227,6 +227,11 @@ namespace SharpVoronoiLib
             neighbours = new List<VoronoiSite>();
         }
 
+        public override bool Equals(object obj)
+        {
+            return (int)((VoronoiSite)obj).X == (int)X && (int)((VoronoiSite)obj).Y == (int)Y;
+        }
+
         
         [PublicAPI]
         public bool Contains(double x, double y)

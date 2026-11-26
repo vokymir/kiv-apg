@@ -9,8 +9,8 @@ namespace VoronoiStippling
         Image img;
         Image background;
 
-        int n = 8_000;
-        string path = "dog.png";
+        int n = 20_000;
+        string path = "Lena.png";
 
         public Form1()
         {
