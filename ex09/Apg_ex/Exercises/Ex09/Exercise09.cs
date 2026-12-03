@@ -32,7 +32,7 @@ namespace Apg_ex.Excercises.Ex09
                 triangles,
                 alpha: 0.25f,
                 lineColor: new Vector3(1.0f, 0.35f, 0.1f),
-                boundaryOnly: false);
+                boundaryOnly: true);
             alphaShape.Initialize();
 
             // 3. Pass triangles into AlphaShape (set boundaryOnly: false to draw interior alpha-triangles too)
@@ -60,8 +60,8 @@ namespace Apg_ex.Excercises.Ex09
             ((PointcloudShader)shader).SetUniforms(view, projection, camPos);
 
             cloud.Draw(shader);
-            alphaShape.Draw(shader);
-            // delaunayCarving.Draw(shader);
+            //alphaShape.Draw(shader);
+            delaunayCarving.Draw(shader);
         }
     }
 }

@@ -35,15 +35,17 @@ namespace Apg_ex.Exercises.Ex09
         {
             // TODO
             // size of triangle sides
-            float a;
-            float b;
-            float c;
+            float a = (p1-p0).Length;
+            float b = (p2-p1).Length;
+            float c = (p0-p2).Length;
 
-            // radius = (a * b * c)/(4 * area)
+            // semi-perimeter
+            float s = (a + b + c) / 2;
+            float area = MathF.Sqrt(s * (s - a) * (s - b) * (s - c));
 
-            throw new NotImplementedException();
+            float radius = (a * b * c) / (4 * area);
 
-            return 0;
+            return radius;
         }
 
         public bool Equals(Triangle other)
@@ -139,10 +141,19 @@ namespace Apg_ex.Exercises.Ex09
                 // - indices of a, b, c
                 // - circumradius (Triangle.ComputeCircumradius)
                 // - maximum allowed threshold (local characteristic lengths are precomputed!!)
+                int a = triangleIndices[3 * t];
+                int b = triangleIndices[3 * t + 1];
+                int c = triangleIndices[3 * t + 2];
+                float circumradius = Triangle.ComputeCircumradius(pts[a], pts[b], pts[c]);
+
+                float max_all_threshold = MathF.Max(localLength[a], MathF.Max(localLength[b], localLength[c]));
+
+                tris[t] = new Triangle(a, b, c, circumradius, max_all_threshold * beta);
 
                 // add all its edges to edgeCounts - use method IncrementEdge()
-
-                throw new NotImplementedException();
+                IncrementEdge(edgeCounts, new Edge(a, b), 1);
+                IncrementEdge(edgeCounts, new Edge(b, c), 1);
+                IncrementEdge(edgeCounts, new Edge(c, a), 1); // TODO: is it 1????
             }
 
             // iteratively peel boundary candidates until convergence
@@ -176,7 +187,17 @@ namespace Apg_ex.Exercises.Ex09
                 //      - if the triangle has at least one boundary edge and its circumradius is bigger than its threshold
                 //              - add it to boundary candidates
                 var candidates = new List<int>();
-                throw new NotImplementedException();
+
+                for (int t = 0; t < triCount; ++t)
+                {
+                    if (!tris[t].Active) { continue; }
+
+                    int be = CountBoundaryEdges(tris[t], edgeCounts);
+                    if (be >= 1 && tris[t].Circumradius > tris[t].Threshold)
+                    {
+                        candidates.Add(t);
+                    }
+                }
 
                 // sort the candidates according to their circumradius -> largest exterior triangles are carved first
                 candidates.Sort((i, j) => tris[j].Circumradius.CompareTo(tris[i].Circumradius));
@@ -203,7 +224,7 @@ namespace Apg_ex.Exercises.Ex09
                     // how many boundary edges does the triangle have?
 
                     int boundaryEdges = 0;
-                    throw new NotImplementedException();
+                    boundaryEdges = CountBoundaryEdges(tris[t], edgeCounts);
 
                     // only one boundary edge
                     if (boundaryEdges == 1)
@@ -214,7 +235,7 @@ namespace Apg_ex.Exercises.Ex09
                         // - it would pinch the boundary into a bow-tie
                         // - if it is on boundary -> continue
 
-                        throw new NotImplementedException();
+                        if (onBoundary[a] && onBoundary[b] && onBoundary[c]) { continue; }
                     }
 
                     // decrement the use of all edges
@@ -237,8 +258,27 @@ namespace Apg_ex.Exercises.Ex09
                         // points of the newly exposed edges now lie on the boundary
                         // - if any of the edges now has a count == 1 -> i need to mark its vertices in onBoundary as true
                         // mark that triangles were removed so that the loop does not stop
+                        tris[t].Active = false;
 
-                        throw new NotImplementedException();
+                        if (edgeCounts.ContainsKey(eAB) && edgeCounts[eAB] == 1)
+                        {
+                            onBoundary[a] = true;
+                            onBoundary[b] = true;
+                            removedAny = true;
+                        }
+                        if (edgeCounts.ContainsKey(eBC) && edgeCounts[eBC] == 1)
+                        {
+                            onBoundary[c] = true;
+                            onBoundary[b] = true;
+                            removedAny = true;
+                        }
+                        if (edgeCounts.ContainsKey(eCA) && edgeCounts[eCA] == 1)
+                        {
+                            onBoundary[c] = true;
+                            onBoundary[a] = true;
+                            removedAny = true;
+                        }
+
                     }
                     // if it is not true i need to rollback the change
                     else
@@ -298,24 +338,7 @@ namespace Apg_ex.Exercises.Ex09
             return lines.ToArray();
         }
 
-        /// <summary>
-        /// Compute local characteristic lengts for each point
-        /// </summary>
-        private static float[] ComputeCharacteristicLengths(Vector2[] pts, int k)
-        {
-            int n = pts.Length;
-            var lengths = new float[n];
-            var dists = new float[n - 1];
-
-            // TODO
-            // bruteforce algorithm - for each point in pts
-            // - get k nearest points
-            // - compute average distance from those k points
-
-            throw new NotImplementedException();
-
-            return lengths;
-        }
+        private static float[] ComputeCharacteristicLengths(Vector2[] pts, int k) => pts.Select((p, i) => pts.Where((_, j) => i != j).Select(q => (p - q).Length).OrderBy(d => d).Take(k).Average()).ToArray();
 
         /// <summary>
         /// For a triangle t count how many boundary edges it has

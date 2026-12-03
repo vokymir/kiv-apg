@@ -67,6 +67,7 @@ namespace Apg_ex.Exercises.Ex09
             }
 
             this.AlphaTriangles = triangles; // FilterTriangles(this.vertices, triangles, alpha);
+            this.AlphaTriangles = FilterTriangles(this.vertices, triangles, alpha);
             this.indices = boundaryOnly
                 ? ExtractBoundaryEdges(this.AlphaTriangles)
                 : DelaunayTriangulation.ExtractWireframeEdges(this.AlphaTriangles);
@@ -91,8 +92,25 @@ namespace Apg_ex.Exercises.Ex09
             //      - if circumradius of the triangle is smaller than or equal to alpha, add it to valid triangles
             //          - we can use Triangle.ComputeCircumradius(a, b, c) !!!!
 
-            throw new NotImplementedException();
+            for (int t = 0; t < triangles.Length; t += 3)
+            {
+                int a_idx = triangles[t];
+                int b_idx = triangles[t + 1];
+                int c_idx = triangles[t + 2];
 
+                Vector2 a = new Vector2(vertices[3 * a_idx], vertices[3 * a_idx + 1]);
+                Vector2 b = new Vector2(vertices[3 * b_idx], vertices[3 * b_idx + 1]);
+                Vector2 c = new Vector2(vertices[3 * c_idx], vertices[3 * c_idx + 1]);
+
+                var circumradius = Triangle.ComputeCircumradius(a, b, c);
+                if (circumradius <= alpha)
+                {
+                    validTriangles.Add(a_idx);
+                    validTriangles.Add(b_idx);
+                    validTriangles.Add(c_idx);
+                }
+            }
+            
             return validTriangles.ToArray();
         }
 
@@ -109,13 +127,29 @@ namespace Apg_ex.Exercises.Ex09
             // go through all alpha triangles
             //      - add all its edges to dictionary edgeCounts
             //           - in Edge are stored the indices of the vertices making up an edge
+            for (int t = 0; t < alphaTriangles.Length; t += 3)
+            {
+                var e1 = new Edge(alphaTriangles[t], alphaTriangles[t + 1]);
+                AddEdge(edgeCounts,e1);
+                var e2 = new Edge(alphaTriangles[t+1], alphaTriangles[t + 2]);
+                AddEdge(edgeCounts,e2);
+                var e3 = new Edge(alphaTriangles[t+2], alphaTriangles[t]);
+                AddEdge(edgeCounts,e3);
+            }
+
 
             // go through the dictionary edgeCounts
             // if an edge was added only once -> it is on the boundary
             // - in the dictionary are stored counters how many times the key (edge) was added
             var boundaryIndices = new List<uint>();
-
-            throw new NotImplementedException();
+            foreach(var (e,count) in edgeCounts)
+            {
+                if (count == 1) // hahaaa
+                {
+                    boundaryIndices.Add((uint)e.U);
+                    boundaryIndices.Add((uint)e.V);
+                }
+            }
 
             return boundaryIndices.ToArray();
         }
