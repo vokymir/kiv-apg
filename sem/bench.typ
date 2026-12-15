@@ -1,9 +1,10 @@
 // Benchmark results from
-//   ../edgebreaker/src/ebk/test_all_meshes/run_1797191381.jsonl
-//   (analysis in superlog69)
+//   ../edgebreaker/src/ebk/test_all_meshes/run_1797262231.jsonl
+//   (analysis in superlog70)
 //
-// Only files where both EBK and Draco succeeded (25 049 of them), bucketed by
-// input .obj size. Times are medians per file; sizes are aggregated ratios
+// Only files where both external EBK and Draco succeeded (25 049 of them),
+// bucketed by input .obj size. Times are medians per file (EBK = external
+// process, same conditions as Draco); sizes are aggregated ratios
 // (sum of encoded bytes / sum of source bytes inside the bucket).
 
 #let gold = rgb(201, 151, 0)
@@ -43,75 +44,75 @@
 #let bench = (
   (
     label: "≤ 1 KiB",
-    n: 1594,
-    kib: 0.6,
-    raw: 32.642,
-    delta: 29.985,
-    draco: 21.145,
-    enc_ebk: 21.5,
-    enc_draco: 1453.1,
-    dec_ebk: 8.7,
-    dec_draco: 1201.7,
+    n: 1595,
+    kib: 0.5,
+    raw: 32.480,
+    delta: 29.826,
+    draco: 21.152,
+    enc_ebk: 1013.0,
+    enc_draco: 1567.8,
+    dec_ebk: 669.9,
+    dec_draco: 1295.7,
   ),
   (
     label: "≤ 10 KiB",
-    n: 3354,
-    kib: 5.7,
-    raw: 20.031,
-    delta: 15.238,
-    draco: 7.075,
-    enc_ebk: 228.5,
-    enc_draco: 2023.6,
-    dec_ebk: 44.0,
-    dec_draco: 1291.7,
+    n: 3353,
+    kib: 5.3,
+    raw: 19.660,
+    delta: 14.866,
+    draco: 7.074,
+    enc_ebk: 3460.3,
+    enc_draco: 2159.9,
+    dec_ebk: 941.1,
+    dec_draco: 1380.1,
   ),
   (
     label: "≤ 100 KiB",
     n: 13702,
-    kib: 44.0,
-    raw: 17.938,
-    delta: 12.205,
+    kib: 34.7,
+    raw: 17.531,
+    delta: 11.798,
     draco: 4.678,
-    enc_ebk: 1281.6,
-    enc_draco: 2930.4,
-    dec_ebk: 202.1,
-    dec_draco: 1483.0,
+    enc_ebk: 15437.7,
+    enc_draco: 3075.8,
+    dec_ebk: 2188.5,
+    dec_draco: 1571.8,
   ),
   (
     label: "≤ 1 MiB",
     n: 5072,
-    kib: 285.6,
-    raw: 13.567,
-    delta: 7.415,
+    kib: 234.3,
+    raw: 13.296,
+    delta: 7.145,
     draco: 4.218,
-    enc_ebk: 8682.4,
-    enc_draco: 10453.4,
-    dec_ebk: 1499.7,
-    dec_draco: 3211.3,
+    enc_ebk: 89693.1,
+    enc_draco: 10712.5,
+    dec_ebk: 9867.5,
+    dec_draco: 3334.2,
   ),
   (
     label: "≤ 10 MiB",
     n: 1137,
-    kib: 3353.2,
-    raw: 11.244,
-    delta: 5.681,
+    kib: 2578.9,
+    raw: 11.032,
+    delta: 5.469,
     draco: 3.336,
-    enc_ebk: 101183.3,
-    enc_draco: 85363.7,
-    dec_ebk: 16717.0,
-    dec_draco: 20437.3,
+    enc_ebk: 864208.3,
+    enc_draco: 86125.9,
+    dec_ebk: 87917.9,
+    dec_draco: 20613.8,
   ),
   (
     label: "> 10 MiB",
     n: 190,
-    kib: 31875.2,
-    raw: 10.350,
-    delta: 4.446,
+    kib: 25672.2,
+    raw: 10.141,
+    delta: 4.237,
     draco: 2.309,
-    enc_ebk: 1017321.4,
-    enc_draco: 737027.0,
-    dec_ebk: 126957.2,
-    dec_draco: 140150.7,
+    enc_ebk: 7759101.4,
+    enc_draco: 729949.6,
+    dec_ebk: 717145.1,
+    dec_draco: 139428.9,
   ),
 )
 
@@ -143,7 +144,7 @@
   align: (left, right, right, right),
   stroke: none,
   table.header(
-    table.cell(align: left)[#header-cell[Velikost vstupu]],
+    table.cell(align: left)[#header-cell[velikost vstupu]],
     table.cell[#header-cell[RAW]],
     table.cell[#header-cell[DP]],
     table.cell[#header-cell[Draco]],
@@ -176,10 +177,9 @@
   align: (left, right, right, right, right),
   stroke: none,
   table.header(
-    table.cell(colspan: 1, align: left)[#header-cell[Velikost vstupu]],
+    table.cell(colspan: 1, rowspan: 2, align: bottom + left)[#header-cell[velikost vstupu]],
     table.cell(colspan: 2, align: center)[#header-cell[komprese]],
     table.cell(colspan: 2, align: center)[#header-cell[dekomprese]],
-    table.cell(align: left)[],
     table.cell[#header-cell[EBK]],
     table.cell[#header-cell[Draco]],
     table.cell[#header-cell[EBK]],
@@ -233,8 +233,8 @@
 
   let x0 = -0.6
   let x1 = 4.8
-  let y0 = -2.4
-  let y1 = 3.6
+  let y0 = -0.5
+  let y1 = 4.0
   let X = v => pad-l + (v - x0) / (x1 - x0) * W
   let Y = v => pad-t + (y1 - v) / (y1 - y0) * H
 
@@ -242,12 +242,11 @@
 
   // horizontal grid + y labels [ms]
   for (v, lab) in (
-    (0.01, "0,01"),
-    (0.1, "0,1"),
     (1, "1"),
     (10, "10"),
     (100, "100"),
     (1000, "1 000"),
+    (10000, "10 000"),
   ) {
     let y = Y(log10(v))
     place(top + left, line(
@@ -286,7 +285,7 @@
   place(top + left, line(start: (pad-l, pad-t + H), end: (pad-l + W, pad-t + H), stroke: 0.8pt + black))
 
   // break-even marker
-  let bx = X(log10(1024))
+  let bx = X(log10(1.6))
   place(top + left, line(start: (bx, pad-t), end: (bx, pad-t + H), stroke: (
     paint: gray.darken(10%),
     thickness: 1pt,
@@ -296,7 +295,7 @@
     top + left,
     dx: bx - 62pt,
     dy: 2pt,
-    box(width: 124pt, align(center, text(size: 0.66em, weight: "bold", fill: gray.darken(35%))[bod zlomu ≈ 1 MiB])),
+    box(width: 124pt, align(center, text(size: 0.66em, weight: "bold", fill: gray.darken(35%))[bod zlomu ≈ 2 KiB])),
   )
 
   let ebk = bench.map(r => (r.kib, r.enc_ebk / 1000))

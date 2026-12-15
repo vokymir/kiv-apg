@@ -23,7 +23,7 @@
   s
 }
 #let def-hist(..o) = s => {
-  s.hist-def = (pos: (0, 0), size: 20pt, prefix: [Historie = ], ..o.named())
+  s.hist-def = (pos: (0, 0), size: 20pt, prefix: [historie = ], ..o.named())
   s
 }
 

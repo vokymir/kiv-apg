@@ -10,7 +10,7 @@
   aspect-ratio: "16-9",
   config-info(
     title: [Edgebreaker],
-    subtitle: [Komprese konektivity trojúhelníkových sítí],
+    subtitle: [komprese konektivity trojúhelníkových sítí],
     author: [Jakub Vokoun],
     date: "17.12.2026",
     institution: [Fakulta aplikovaných věd ZČU],
@@ -39,7 +39,7 @@
 }
 
 #show figure.caption: it => context [
-  Obrázek #fig-index(it.location())#it.separator #it.body
+  obrázek #fig-index(it.location())#it.separator #it.body
 ]
 
 // ---------------------------------------------------------------- titulní strana
@@ -53,9 +53,9 @@
 )[
   #align(center + horizon)[
     #block(breakable: false, width: 100%)[
-      #text(size: 3.4em, weight: "black", fill: rgb(201, 151, 0))[Edgebreaker]
+      #text(size: 3.4em, weight: "black", fill: rgb(201, 151, 0))[edgebreaker]
       #v(0pt)
-      #text(size: 0.9em)[Komprese konektivity trojúhelníkových sítí.]
+      #text(size: 0.9em)[komprese konektivity trojúhelníkových sítí]
       #v(24pt)
       #text(size: 0.8em, fill: gray.darken(25%))[Jakub Vokoun - KIV/APG - 17. 12. 2026]
     ]
@@ -64,9 +64,9 @@
 
 // ===================================================================== shrnutí
 
-= Připomenutí
+= připomenutí
 
-== Komprese
+== komprese
 
 #import "anim-ebk.typ"
 
@@ -75,12 +75,12 @@
   [
     #figure(
       draw(anim-ebk.states.at(i), size: (80%, 80%)),
-      caption: [Průběh komprese na vzorové trojúhelníkové síti.],
+      caption: [průběh komprese na trojúhelníkové síti],
     )
   ]
 })
 
-== Dekomprese
+== dekomprese
 
 #grid(
   columns: (1fr, 1fr),
@@ -92,12 +92,12 @@
       radius: 4pt,
       inset: 11pt,
     )[
-      *Wrap & Zip* \
+      *wrap & zip* \
       #text(size: 0.85em, fill: gray.darken(20%))[Rossignac & Szymczak, 1999]
 
-      Zjednodušeně demonstrováno minule.
+      - zjednodušeně demonstrováno minule
 
-      Stejný průchod jako kodér, navíc _občas_ slepí dvě hrany.
+      - stejný průchod jako kodér, navíc _občas_ slepí dvě hrany
     ]
   ],
   [
@@ -107,20 +107,21 @@
       radius: 4pt,
       inset: 11pt,
     )[
-      *Spirale Reversi* \
+      *spirale reversi* \
       #text(size: 0.85em, fill: gray.darken(20%))[Isenburg & Snoeyink, 2001]
 
-      Ne tak intuitivní, ale efektivnější.
+      - ne tak intuitivní, ale efektivnější
 
-      Prochází CLERS pozpátku, takže některé informace má _zdarma_.
+      - prochází CLERS pozpátku, některé informace má _zdarma_
     ]
   ],
 )
 
-== Co nám Rossignac zamlčel
+== co nám Rossignac zamlčel
 
-Základní algoritmus předpokládá kouli nebo kruh (doslova _meshes homeomorphic to
-a circle/sphere_). Reálné sítě ale mají díry, handly a víc komponent.
+- základní algoritmus předpokládá kouli nebo kruh (doslova _meshes homeomorphic to
+a circle/sphere_)
+- reálné sítě ale mají díry, handly a víc komponent
 
 #v(0.6em)
 
@@ -131,9 +132,9 @@ a circle/sphere_). Reálné sítě ale mají díry, handly a víc komponent.
   align: (left, left, left),
   stroke: none,
   table.header(
-    [#text(weight: "bold")[Situace]],
-    [#text(weight: "bold")[Symbol]],
-    [#text(weight: "bold")[Třeba uložit navíc]],
+    [#text(weight: "bold")[situace]],
+    [#text(weight: "bold")[symbol]],
+    [#text(weight: "bold")[třeba uložit navíc]],
   ),
   table.hline(stroke: 0.7pt + black),
   [komponenta], [...], [délku hranice],
@@ -144,7 +145,7 @@ v(0.6em), v(0.6em), v(0.6em),
   table.hline(stroke: 0.7pt + black),
 )]
 
-== Literatura
+== literatura
 
 #set text(size: 21.5pt)
 
@@ -158,9 +159,9 @@ v(0.6em), v(0.6em), v(0.6em),
 
 // ================================================================ jak na to
 
-= Implementace
+= implementace
 
-== Binární soubor `.ebk`
+== binární soubor `.ebk`
 
 #table(
   columns: (1fr, 3fr),
@@ -173,7 +174,7 @@ v(0.6em), v(0.6em), v(0.6em),
   ),
   table.hline(stroke: 0.7pt + black),
   [hlavička], [magic `EDGB`, verze, kvantizace + kodek (komprese geometrie)],
-  [CLERS], [prefixové kódování],
+  [CLERS], [aritmetické kódování],
   [topologie], [_které hrany spojit_],
   [komponenty], [délky hranic komponent (i 0)],
   [vrcholy], [geometrie],
@@ -181,15 +182,14 @@ v(0.6em), v(0.6em), v(0.6em),
 )
   
 
-== Geometrie
+== geometrie
 
-- Kvantizace na *16 bitů*
-- Dva kodeky: `RAW` a `DELTA_PARALLELOGRAM`.
-- *Žádné* aritmetické ani entropické kódování.
+- kvantizace na *16 bitů*
+- dva kodeky: `RAW` a `DELTA_PARALLELOGRAM`
 
-== Poslední informace
+== poslední informace
 
-- jazyk #box(baseline: 30%, image("images/odinlang_logo.png", height: 32pt))
+- jazyk implementace #box(baseline: 30%, image("images/odinlang_logo.png", height: 32pt))
   a grafická knihovna #box(baseline: 30%, image("images/raylib_logo.png", height: 38pt))
 
 - knihovna a `cmd` nástroj pro (de)kompresi validních `.obj` souborů
@@ -200,15 +200,14 @@ v(0.6em), v(0.6em), v(0.6em),
 
 // ==================================================================== výsledky
 
-= Výsledky
+= výsledky
 
+== metodika
 
-== Metodika
-
-- data: *46 248* obj, některé nejprve převedeny z jiných formátů
-- *25 049* z nich validní
+- data: *46 248* OBJ, některé nejprve převedeny z jiných formátů
+- *25 063* validních (*54,2 %*), *25 049* společných s Dracem
 - datasety: #link("https://github.com/Thingi10K/Thingi10K")[Thingi10K] (8 859), 
-  TestData (poskytl L. Váša) (37 224),
+  TestData [poskytl L. Váša] (37 224),
   #link("http://graphics.stanford.edu/pub/3Dscanrep/")[Stanford (pub)],
   #link("http://graphics.stanford.edu/data/3Dscanrep/")[Stanford (data)],
   #link("https://www.cs.cmu.edu/~kmcrane/Projects/ModelRepository/")[Crane],
@@ -216,22 +215,25 @@ v(0.6em), v(0.6em), v(0.6em),
   #link("https://sites.cc.gatech.edu/projects/large_models/")[Georgia Tech],
   syntetické
 - většina dat ze snímání skutečných objektů -> nejčastější odmítnutí
-  ne-manifoldní vrcholy (>20 000)
+  ne-manifoldní vrcholy (19 168)
 
 - každá validní mesh byla zkomprimována a dekomprimována jak mojí implementací, 
-  tak pomocí #link("https://google.github.io/draco/")[Draco (google)].
+  tak pomocí #link("https://google.github.io/draco/")[Draco (Google)].
 
-== Stroj a referenční nastavení
+== stroj a referenční nastavení
 
+- _consumer-grade HW_ (už starší)
 - Intel i5-1035G1 (4C/8T), 8 GB RAM, CachyOS Linux.
-- EBK: 16bitová kvantizace, build s `-o:speed`, samostatný proces
-- Draco 1.5.9: `-cl 10 -qp 16`, build v `Release` módu, samostatný proces.
+- EBK: build s `-o:speed`, 16bitová kvantizace, externí proces.
+- Draco 1.5.9: `-cl 10 -qp 16`, build v `Release` módu, externí proces.
+- oba měřené stejně jako CLI procesy (včetně startu a I/O), takže podmínky jsou
+  srovnatelné
 
-== Velikost
+== velikost
 
-Podíl zkomprimovaného souboru na vstupním OBJ. *Menší je lepší.* \
+- podíl zkomprimovaného souboru na vstupním obj (*menší je lepší*) \
 #text(size: 0.85em, fill: gray.darken(20%))[
-  n = počet souborů v bucketu (společná množina EBK ∩ Draco).
+  n = počet souborů v bucketu (společná množina EBK $inter$ Draco).
 ]
 
 #v(0.7em)
@@ -243,7 +245,7 @@ Podíl zkomprimovaného souboru na vstupním OBJ. *Menší je lepší.* \
       #size-table()
       #v(0.7em)
       #text(size: 0.8em, fill: gray.darken(20%))[
-        Hodnoty jsou podíl `.ebk` / `.obj` (resp. `.drc` / `.obj`) v procentech.
+        hodnoty jsou podíl `.ebk` / `.obj` (resp. `.drc` / `.obj`) v procentech
       ]
     ]
   ],
@@ -256,11 +258,11 @@ Podíl zkomprimovaného souboru na vstupním OBJ. *Menší je lepší.* \
   ],
 )
 
-== Čas
+== čas
 
-Medián času na soubor. *Menší je lepší.* Dekomprese EBK je Spirale Reversi. \
+- medián času na soubor (*menší je lepší*)  \
 #text(size: 0.85em, fill: gray.darken(20%))[
-  Draco včetně spuštění procesu; EBK měřený v procesu.
+  dekomprese EBK je Spirale Reversi
 ]
 
 #v(0.7em)
@@ -272,7 +274,7 @@ Medián času na soubor. *Menší je lepší.* Dekomprese EBK je Spirale Reversi
     #time-table()
     #v(0.7em)
     #text(size: 0.8em, fill: gray.darken(20%))[
-      Komprese i dekomprese zvlášť; EBK a Draco vždy v páru.
+      komprese i dekomprese zvlášť; EBK a Draco vždy v páru
     ]
   ]
   ],
@@ -285,16 +287,16 @@ Medián času na soubor. *Menší je lepší.* Dekomprese EBK je Spirale Reversi
   ],
 )
 
-== Bod zlomu
-
-#break-even-chart(height: 380pt)
+// == Bod zlomu
+//
+// #break-even-chart(height: 380pt)
 
 // ===================================================================== ukázka
 
 #focus-slide[
   #align(center)[
-    #text(size: 2.6em, weight: "black")[Ukázka]
+    #text(size: 2.6em, weight: "black")[ukázka]
   ]
 ]
 
-#bibliography("refs.bib", title: [Zdroje])
+#bibliography("refs.bib", title: [zdroje])
